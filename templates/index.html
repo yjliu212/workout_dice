@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workout Dice</title>
+</head>
+<body>
+    <h1>🎲 Workout Dice App</h1>
+
+   <form method="post">
+    <button type="submit" style="font-size: 24px; padding: 15px 30px;">Roll the Dice</button>
+</form>
+
+<audio id="roll-sound" src="{{ url_for('static', filename='dice_roll.mp3') }}"></audio>
+
+
+
+    {% if result %}
+        <h2>: {{ result }}</h2>
+
+        {% if result == '10 push-ups' %}
+            <img src="{{ url_for('static', filename='10_pushups.jpg') }}" alt="10 push-ups" width="600">
+        {% elif result == '20 jumping jacks' %}
+            <img src="{{ url_for('static', filename='20_jumping_jacks.jpg') }}" alt="20 jumping jacks" width="600">
+        {% elif result == '15 squats' %}
+            <img src="{{ url_for('static', filename='15_squats.jpg') }}" alt="15 squats" width="600">
+        {% elif result == '30-second plank' %}
+            <img src="{{ url_for('static', filename='30_second_plank.jpg') }}" alt="30-second plank" width="600">
+        {% elif result == '10 burpees' %}
+            <img src="{{ url_for('static', filename='10_burpees.jpg') }}" alt="10 burpees" width="600">
+        {% elif result == '20 mountain climbers' %}
+            <img src="{{ url_for('static', filename='20_mountain_climbers.jpg') }}" alt="20 mountain climbers" width="600">
+        {% endif %}
+    {% endif %}
+</body>
+</html>
