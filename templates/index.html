@@ -6,9 +6,13 @@
 <body>
     <h1>🎲 Workout Dice App</h1>
 
-   <form method="post">
+   <!--<form method="post">
     <button type="submit" style="font-size: 24px; padding: 15px 30px;">Roll the Dice</button>
+</form>-->
+<form method="post" onsubmit="playSound()">
+    <button type="submit" class="big-button" style="font-size: 24px; padding: 15px 30px;">Roll the Dice</button>
 </form>
+
 
 <audio id="roll-sound" src="{{ url_for('static', filename='dice_roll.mp3') }}"></audio>
 
@@ -31,5 +35,13 @@
             <img src="{{ url_for('static', filename='20_mountain_climbers.jpg') }}" alt="20 mountain climbers" width="600">
         {% endif %}
     {% endif %}
+
+<script>
+    function playSound() {
+        var sound = document.getElementById("roll-sound");
+        sound.play();
+    }
+</script>
+
 </body>
 </html>
